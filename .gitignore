@@ -1,0 +1,16 @@
+# Compilación
+bin/
+obj/
+publicar/
+*.user
+.vs/
+
+# Datos de pruebas locales (juego, mods, cuenta)
+.datos-prueba/
+
+# Nunca: jars, mundos, secretos
+*.jar
+saves/
+*.cache
+cuentas.json
+msal.cache

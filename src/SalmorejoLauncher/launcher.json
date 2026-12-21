@@ -1,0 +1,8 @@
+{
+  "nombre": "Salmorejocraft 2027",
+  "urlPack": "http://localhost:8080/pack.toml",
+  "servidor": "localhost",
+  "puertoServidor": 25565,
+  "clientIdAzure": "",
+  "ramMbPorDefecto": 6144
+}

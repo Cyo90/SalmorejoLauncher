@@ -1,0 +1,85 @@
+﻿<Window x:Class="SalmorejoLauncher.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Salmorejo Launcher" Width="560" SizeToContent="Height" MinHeight="380"
+        ResizeMode="CanMinimize" WindowStartupLocation="CenterScreen"
+        Background="#FFF7EE" FontFamily="Segoe UI" FontSize="14">
+    <Window.Resources>
+        <Style x:Key="BotonJugar" TargetType="Button">
+            <Setter Property="Background" Value="#D9472B"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="22"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Height" Value="56"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="fondo" Background="{TemplateBinding Background}" CornerRadius="8">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="fondo" Property="Background" Value="#B83820"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="fondo" Property="Background" Value="#C9A89F"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <StackPanel Margin="24">
+        <TextBlock x:Name="Titulo" Text="Salmorejocraft 2027" FontSize="28" FontWeight="Bold" Foreground="#8C2A16"/>
+        <TextBlock x:Name="Subtitulo" Text="Minecraft con NeoForge" Foreground="#7A5A50" Margin="0,2,0,16"/>
+
+        <!-- Cuenta -->
+        <Border Background="White" BorderBrush="#EAD7CC" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,0,12">
+            <DockPanel>
+                <Button x:Name="BotonCuenta" DockPanel.Dock="Right" Content="Iniciar sesión" Padding="12,4" Click="BotonCuenta_Click"/>
+                <TextBlock x:Name="TextoCuenta" VerticalAlignment="Center" TextWrapping="Wrap" Text="Sin sesión"/>
+            </DockPanel>
+        </Border>
+
+        <!-- Código de inicio de sesión (oculto salvo durante el login) -->
+        <Border x:Name="PanelCodigo" Visibility="Collapsed" Background="#FFF0C9" BorderBrush="#E5C46B" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,0,12">
+            <StackPanel>
+                <TextBlock TextWrapping="Wrap">Abre <Hyperlink x:Name="EnlaceCodigo" Click="EnlaceCodigo_Click">microsoft.com/link</Hyperlink> e introduce este código (ya está copiado):</TextBlock>
+                <TextBox x:Name="TextoCodigo" IsReadOnly="True" FontSize="26" FontFamily="Consolas" FontWeight="Bold"
+                         HorizontalAlignment="Center" BorderThickness="0" Background="Transparent" Margin="0,6,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <CheckBox x:Name="CasillaServidor" Content="Entrar directamente al servidor del grupo" Margin="0,0,0,12"/>
+
+        <Button x:Name="BotonJugar" Style="{StaticResource BotonJugar}" Content="JUGAR" Click="BotonJugar_Click"/>
+
+        <TextBlock x:Name="TextoEstado" Margin="0,12,0,4" TextWrapping="Wrap" Foreground="#5A3A30" Text="Preparado."/>
+        <ProgressBar x:Name="Barra" Height="8" Minimum="0" Maximum="1" Foreground="#D9472B" Background="#F0E0D6" BorderThickness="0"/>
+
+        <Expander Header="Opciones" Margin="0,14,0,0">
+            <StackPanel Margin="8,8,0,0">
+                <DockPanel Margin="0,0,0,8">
+                    <TextBlock x:Name="TextoRam" DockPanel.Dock="Right" Width="70" TextAlignment="Right"/>
+                    <TextBlock Text="Memoria para el juego" Width="170" VerticalAlignment="Center"/>
+                    <Slider x:Name="DeslizadorRam" Minimum="4096" Maximum="16384" TickFrequency="1024" IsSnapToTickEnabled="True"
+                            ValueChanged="DeslizadorRam_ValueChanged" VerticalAlignment="Center"/>
+                </DockPanel>
+                <CheckBox x:Name="CasillaOficial" Content="Usar el launcher oficial de Minecraft para iniciar sesión y jugar" Margin="0,0,0,8"
+                          Checked="CasillaOficial_Cambiada" Unchecked="CasillaOficial_Cambiada"/>
+                <StackPanel Orientation="Horizontal">
+                    <Button Content="Abrir carpeta del juego" Padding="10,3" Click="AbrirCarpeta_Click" Margin="0,0,8,0"/>
+                    <Button x:Name="BotonCerrarSesion" Content="Cerrar sesión" Padding="10,3" Click="CerrarSesion_Click"/>
+                </StackPanel>
+            </StackPanel>
+        </Expander>
+
+        <Expander Header="Detalles" Margin="0,6,0,0">
+            <TextBox x:Name="Registro" Height="180" IsReadOnly="True" FontFamily="Consolas" FontSize="11"
+                     VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" TextWrapping="NoWrap" Margin="0,6,0,0"/>
+        </Expander>
+    </StackPanel>
+</Window>
