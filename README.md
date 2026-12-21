@@ -49,8 +49,13 @@ el launcher le dice que active esa opción.
      propio. Cada jugador inicia sesión con su cuenta Microsoft (flujo de código de dispositivo) y se exige tener el
      juego comprado. No guarda contraseñas ni tiene modo sin conexión.»*
    - Lo revisan una vez por semana y no dan plazo. Enviarlo varias veces no acelera nada.
-3. Cuando lo aprueben, pon el ID de cliente en `clientIdAzure` de `src/SalmorejoLauncher/launcher.json`, recompila y
-   reparte el nuevo exe. No es un secreto: es un identificador público.
+3. Pon el ID de cliente en `clientIdAzure` de `src/SalmorejoLauncher/launcher.json`. No es un secreto: es un
+   identificador público. Mientras `idAprobadoPorMojang` sea `false`, el modo por defecto es el del launcher oficial,
+   aunque en Opciones se puede desactivar para probar el inicio de sesión. Cuando Mojang lo apruebe, cámbialo a `true`,
+   recompila y reparte el nuevo exe: la primera vez que se abra, pasará al modo propio.
+
+Registro actual: aplicación «Salmorejo Launcher», ID de cliente `8d1d24c3-41f0-4a73-8784-15fe159ac5a5`,
+solo cuentas personales de Microsoft.
 
 El launcher **no tiene modo sin conexión** ni forma de saltarse la cuenta: es requisito de Mojang para aprobarlo.
 
@@ -62,7 +67,8 @@ El launcher **no tiene modo sin conexión** ni forma de saltarse la cuenta: es r
   "urlPack": "https://tu-servidor.example/salmorejocraft/pack.toml",
   "servidor": "mc.tu-servidor.example",
   "puertoServidor": 25565,
-  "clientIdAzure": "",
+  "clientIdAzure": "8d1d24c3-41f0-4a73-8784-15fe159ac5a5",
+  "idAprobadoPorMojang": false,
   "ramMbPorDefecto": 6144
 }
 ```

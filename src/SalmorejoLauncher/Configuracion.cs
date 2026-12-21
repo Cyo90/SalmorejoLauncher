@@ -13,6 +13,8 @@ public sealed class ConfiguracionGrupo
     [JsonPropertyName("servidor")] public string Servidor { get; set; } = "";
     [JsonPropertyName("puertoServidor")] public int PuertoServidor { get; set; } = 25565;
     [JsonPropertyName("clientIdAzure")] public string ClientIdAzure { get; set; } = "";
+    /// <summary>Mientras sea false, el modo por defecto es el launcher oficial (el login propio daría 403).</summary>
+    [JsonPropertyName("idAprobadoPorMojang")] public bool IdAprobadoPorMojang { get; set; }
     [JsonPropertyName("ramMbPorDefecto")] public int RamMbPorDefecto { get; set; } = 6144;
 
     public bool TieneClientId => Guid.TryParse(ClientIdAzure, out _);
@@ -38,6 +40,7 @@ public sealed class Preferencias
     public int RamMb { get; set; }
     public bool ConectarAlServidor { get; set; } = true;
     public bool UsarLauncherOficial { get; set; }
+    public bool AprobacionVista { get; set; }
 
     static readonly JsonSerializerOptions Opciones = new() { WriteIndented = true };
 
@@ -50,7 +53,14 @@ public sealed class Preferencias
                 p = JsonSerializer.Deserialize<Preferencias>(File.ReadAllText(Rutas.Preferencias));
         }
         catch { /* fichero dañado: se usan los valores por defecto */ }
-        p ??= new Preferencias { UsarLauncherOficial = !grupo.TieneClientId };
+        var aprobado = grupo.TieneClientId && grupo.IdAprobadoPorMojang;
+        p ??= new Preferencias { UsarLauncherOficial = !aprobado, AprobacionVista = aprobado };
+        // Primera vez con un exe ya aprobado: se pasa al modo propio (luego manda lo que elija el jugador).
+        if (aprobado && !p.AprobacionVista)
+        {
+            p.UsarLauncherOficial = false;
+            p.AprobacionVista = true;
+        }
         if (p.RamMb < 2048) p.RamMb = grupo.RamMbPorDefecto;
         return p;
     }
