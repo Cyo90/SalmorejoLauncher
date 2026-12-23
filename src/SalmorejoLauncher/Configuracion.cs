@@ -17,6 +17,9 @@ public sealed class ConfiguracionGrupo
     [JsonPropertyName("idAprobadoPorMojang")] public bool IdAprobadoPorMojang { get; set; }
     [JsonPropertyName("ramMbPorDefecto")] public int RamMbPorDefecto { get; set; } = 6144;
 
+    /// <summary>Solo el servidor: la ruta del pack es secreta y no debe acabar en registros ni capturas.</summary>
+    public string HostPack => Uri.TryCreate(UrlPack, UriKind.Absolute, out var u) ? u.Host : "(dirección no válida)";
+
     public bool TieneClientId => Guid.TryParse(ClientIdAzure, out _);
 
     public static ConfiguracionGrupo Cargar()

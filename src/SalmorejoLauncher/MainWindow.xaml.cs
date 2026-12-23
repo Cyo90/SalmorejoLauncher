@@ -52,7 +52,7 @@ public partial class MainWindow : Window
 
     async Task AlCargarAsync()
     {
-        Log($"Salmorejo Launcher 0.1 · datos en {Rutas.Raiz} · pack en {_grupo.UrlPack}");
+        Log($"Salmorejo Launcher 0.1 · datos en {Rutas.Raiz} · pack en {_grupo.HostPack}");
         if (!ModoOficial && _cuenta != null)
         {
             Estado("Recuperando la sesión…");

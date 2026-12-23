@@ -15,7 +15,7 @@ public sealed record InfoPack(string Nombre, string Version, string Minecraft, s
         }
         catch (HttpRequestException ex)
         {
-            throw new ErrorLauncher($"No se pudo descargar el modpack desde {url}.\n¿Está encendido el servidor del grupo? ({ex.Message})");
+            throw new ErrorLauncher($"No se pudo descargar el modpack desde {new Uri(url).Host}.\n¿Está encendido el servidor del grupo? ({ex.Message})");
         }
 
         var valores = LeerToml(texto);

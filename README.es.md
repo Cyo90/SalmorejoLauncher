@@ -75,6 +75,9 @@ El launcher **no tiene modo sin conexión** ni forma de saltarse la cuenta: es r
 }
 ```
 
+Las direcciones reales van en `launcher.local.json`, en la misma carpeta y con el mismo formato. Git lo ignora, porque
+quien tenga la dirección del pack puede descargarlo. Si existe, se compila en lugar de `launcher.json`.
+
 Se compila dentro del exe. Para probar sin recompilar, pon un `launcher.json` junto al exe y tendrá prioridad.
 
 ## Servir el modpack desde tu servidor de casa

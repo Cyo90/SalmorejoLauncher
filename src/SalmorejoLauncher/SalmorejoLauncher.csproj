@@ -25,7 +25,9 @@
 
   <ItemGroup>
     <!-- Configuración del grupo (URL del pack, servidor, ID de Azure). Se compila dentro del exe. -->
-    <EmbeddedResource Include="launcher.json" LogicalName="launcher.json" />
+    <!-- launcher.local.json (fuera de git) tiene las direcciones reales; si existe, sustituye a launcher.json. -->
+    <EmbeddedResource Include="launcher.local.json" LogicalName="launcher.json" Condition="Exists('launcher.local.json')" />
+    <EmbeddedResource Include="launcher.json" LogicalName="launcher.json" Condition="!Exists('launcher.local.json')" />
   </ItemGroup>
 
   <ItemGroup>

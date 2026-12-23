@@ -55,6 +55,9 @@ In both modes, mods, config and worlds live in `%APPDATA%\SalmorejoLauncher\inst
 }
 ```
 
+The real addresses go in `launcher.local.json`, in the same folder and format. It is ignored by git and, when present,
+is embedded instead of `launcher.json`.
+
 It is embedded in the exe. For testing, a `launcher.json` next to the exe takes precedence.
 
 ## Build

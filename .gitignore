@@ -8,6 +8,9 @@ publicar/
 # Datos de pruebas locales (juego, mods, cuenta)
 .datos-prueba/
 
+# Direcciones reales del grupo (la del pack es secreta)
+launcher.local.json
+
 # Nunca: jars, mundos, secretos
 *.jar
 saves/
