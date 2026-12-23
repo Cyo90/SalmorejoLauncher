@@ -21,7 +21,7 @@ sesión falla con `403 Invalid app registration`. Por eso el launcher tiene dos 
 
 | | Modo propio | Modo «launcher oficial» (respaldo) |
 |---|---|---|
-| Cuándo | Cuando Mojang apruebe el ID de Azure | Desde el primer día |
+| Cuándo | Por defecto (ID aprobado por Mojang el 23/12/2026) | Respaldo, si algún día falla el inicio de sesión |
 | Inicio de sesión | Cuenta Microsoft, dentro del launcher (código en microsoft.com/link) | Lo hace el launcher oficial de Minecraft |
 | Clics | Uno: **JUGAR** | Dos: **JUGAR** aquí y **Jugar** en el launcher oficial |
 | Entrar al servidor directamente | Sí | No: Multijugador → «Salmorejocraft 2027» (lo añade el launcher) |
@@ -70,7 +70,7 @@ El launcher **no tiene modo sin conexión** ni forma de saltarse la cuenta: es r
   "servidor": "mc.tu-servidor.example",
   "puertoServidor": 25565,
   "clientIdAzure": "8d1d24c3-41f0-4a73-8784-15fe159ac5a5",
-  "idAprobadoPorMojang": false,
+  "idAprobadoPorMojang": true,
   "ramMbPorDefecto": 6144
 }
 ```
@@ -143,8 +143,7 @@ primera vez y comprueba su SHA-256 (versiones fijas: bootstrap v0.0.3 e installe
 
 ## Problemas conocidos del prototipo
 
-- El modo propio no se ha podido probar de principio a fin porque el ID de Azure aún no está aprobado. El inicio de
-  sesión llega correctamente hasta Xbox Live, y el último paso (el token de Minecraft) devuelve el 403 esperado. La
-  instalación, la sincronización y el arranque sí están probados.
+- Mojang aprobó el ID el 23/12/2026. Probado de principio a fin con una cuenta real: inicio de sesión, sesión
+  guardada, sincronización, arranque y entrada directa al servidor.
 - La barra de progreso de la sincronización es orientativa: packwiz-installer no informa de su progreso sin interfaz.
 - Sin actualización automática del propio launcher: cuando cambie, hay que repartir el exe nuevo.

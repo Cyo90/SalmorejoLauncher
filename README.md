@@ -25,14 +25,15 @@ Players download **a single `SalmorejoLauncher.exe`**, open it and press **JUGAR
 - Azure app registration: **Salmorejo Launcher**, client ID `8d1d24c3-41f0-4a73-8784-15fe159ac5a5`, personal Microsoft
   accounts only, public client, no client secret.
 
-Until Mojang approves the app ID ([Java Edition Game Service API review](https://help.minecraft.net/hc/en-us/articles/16254801392141)),
-the launcher uses a **fallback mode**: it prepares the modpack as a profile in the **official Minecraft Launcher**,
-which then handles sign-in and starts the game. After approval, `idAprobadoPorMojang` is set to `true` in
-`launcher.json` and the launcher signs players in by itself.
+The app ID was approved by Mojang on 23 December 2026
+([Java Edition Game Service API review](https://help.minecraft.net/hc/en-us/articles/16254801392141)), so the
+launcher signs players in by itself (`idAprobadoPorMojang: true` in `launcher.json`). A **fallback mode** remains
+available in the options: it prepares the modpack as a profile in the **official Minecraft Launcher**, which then
+handles sign-in and starts the game.
 
 | | Own mode | Official launcher mode (fallback) |
 |---|---|---|
-| Available | After Mojang approves the app ID | Now |
+| Available | Default (app ID approved) | Fallback, selectable in the options |
 | Sign-in | Microsoft account in the launcher (code at microsoft.com/link) | Done by the official Minecraft Launcher |
 | Clicks | One: **JUGAR** | Two: **JUGAR** here, then **Play** in the official launcher |
 | Join the server directly | Yes | No: Multiplayer → «Salmorejocraft 2027» (added by the launcher) |
@@ -49,7 +50,7 @@ In both modes, mods, config and worlds live in `%APPDATA%\SalmorejoLauncher\inst
   "servidor": "mc.our-server.example",
   "puertoServidor": 25565,
   "clientIdAzure": "8d1d24c3-41f0-4a73-8784-15fe159ac5a5",
-  "idAprobadoPorMojang": false,
+  "idAprobadoPorMojang": true,
   "ramMbPorDefecto": 6144
 }
 ```
