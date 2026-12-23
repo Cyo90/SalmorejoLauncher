@@ -4,6 +4,6 @@
   "servidor": "127.0.0.1",
   "puertoServidor": 25565,
   "clientIdAzure": "8d1d24c3-41f0-4a73-8784-15fe159ac5a5",
-  "idAprobadoPorMojang": false,
+  "idAprobadoPorMojang": true,
   "ramMbPorDefecto": 6144
 }
